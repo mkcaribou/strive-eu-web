@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.0"></script>
+<script>
+const rem = (px) => `${px / 16}rem`;
+tailwind.config = {
+  theme: {
+    colors: {
+      white: {DEFAULT: '#FFFFFF', 'off-white': '#F7F7F7'}, black: '#000000', chalk: '#F0EFEE', clover: '#287F66', pebble: '#E8E6E9',
+      plum: {DEFAULT: '#331A38', light: '#604D64', hazy: '#4A334E', midnight: '#1E1125'},
+      'vivid-red': '#FF321D', tangerine: '#FF5533', blush: '#FFD1CD',
+      grey: {DEFAULT: '#DDDBD9', 3: '#F7F7F7', 50: '#7F7F7F', 60: '#858585', 80: '#393939'},
+      transparent: 'transparent', current: 'currentColor', inherit: 'inherit',
+    },
+    container: {center: true, padding: {DEFAULT: rem(24), lg: rem(51)}},
+    fontFamily: {sans: 'Public Sans, sans-serif', serif: 'Crimson Text, serif', inherit: 'inherit'},
+    extend: {
+      screens: {'2xl': '1650px', '3xl': '1920px'},
+      zIndex: {1: '1'},
+      aspectRatio: {standard: '4/3', landscape: '1063/672', card: '96/55', portrait: '362/479', 'pub-feature-card': '3/4'},
+      fontSize: {
+        '1xl': [rem(20), rem(22.3)], '1.5xl': [rem(23), rem(25.3)], '2xl': [rem(24), rem(27)], '2.5xl': [rem(27), rem(29.7)],
+        3.5: [rem(12), rem(15)], 3.75: [rem(15), rem(17)], '3.5xl': [rem(32), rem(36)], '4.5xl': [rem(40), rem(44)],
+        '4.75xl': [rem(44), rem(48)], '5.5xl': [rem(54), rem(60)], '6.25xl': [rem(64), rem(70)],
+      },
+      lineHeight: {5.5: rem(22)},
+      maxWidth: {57.5: rem(230), 78: rem(312), 90.5: rem(362), 100: rem(400), 113.5: rem(454), 200: rem(800), 225: rem(900), 249: rem(996), 261: rem(1044), 305: rem(1220)},
+      spacing: {1.25: rem(5), 1.75: rem(7), 2.25: rem(9), 3.5: rem(14), 3.75: rem(15), 4.25: rem(17), 4.5: rem(18), 4.75: rem(19), 5.25: rem(21), 5.5: rem(22), 7.5: rem(30), 8.5: rem(34), 11.5: rem(46), 13.5: rem(54), 15: rem(60), 18: rem(72), 22.25: rem(89), 30: rem(120), 35: rem(140), 37.5: rem(150), 42.5: rem(170), 75: rem(300), 120: rem(480), 140: rem(560)},
+      borderWidth: {5: '5px', 6: '6px', 7: '7px', 9: '9px'},
+      textDecorationThickness: {3: '3px'},
+      textUnderlineOffset: {5: '5px'},
+      keyframes: {'scroll-hint': {'0%, 100%': {transform: 'translateY(0)'}, '50%': {transform: 'translateY(6px)'}}},
+      animation: {'scroll-hint': 'scroll-hint 2s ease-in-out infinite'},
+    },
+  },
+};
+</script>
+<style type="text/tailwindcss">
+@layer base {
+  body { @apply font-sans text-xl antialiased text-plum-midnight; }
+  .body-lg { @apply text-2xl; } .body-md { @apply text-xl; } .body-sm { @apply text-base leading-6; }
+  .p, p { @apply mb-6 last:mb-0; }
+  .h2, h2 { @apply text-4.5xl lg:text-4.75xl 2xl:text-6xl font-serif; }
+  .h3, h3 { @apply font-serif text-3.5xl lg:text-4xl 2xl:text-5xl; }
+  .h4, h4 { @apply font-serif text-2xl lg:text-1.5xl 2xl:text-3.5xl; }
+  .h5, h5 { @apply font-serif text-xl lg:text-2xl; }
+  .h6, h6 { @apply font-serif text-base font-light lg:text-xl; }
+  .accent-lg { @apply text-lg leading-5.5 uppercase font-semibold tracking-wide 2xl:text-xl; }
+  .accent-sm { @apply text-3.5 uppercase font-semibold tracking-wide 2xl:text-3.75; }
+  table.caribou-table { @apply block w-full max-w-full overflow-x-auto my-8 text-sm border border-pebble rounded-lg; border-collapse: separate; border-spacing: 0; }
+  table.caribou-table thead { @apply bg-chalk; }
+  table.caribou-table th { @apply px-4 py-3 text-left text-sm font-semibold whitespace-nowrap text-plum-midnight border-b border-grey; }
+  table.caribou-table td { @apply px-4 py-3 text-sm whitespace-nowrap text-plum-light border-b border-pebble; }
+  table.caribou-table tbody tr:last-child td { @apply border-b-0; }
+}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/focus@3.13.2/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.13.2/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.2/dist/cdn.min.js"></script>
+</head>
+<body>
+<main class="container py-12">
+<section id="winner-adventure" class="strive-adventure bg-white text-plum-midnight py-12 md:py-15 2xl:py-18" x-data="striveAdventure">
+  <div class="grid gap-6 lg:grid-cols-2 lg:gap-12 lg:items-end">
+    <div class="min-w-0">
+      <span class="accent-sm block text-plum-light">Make [Winner F]'s calls</span>
+      <h2 class="mt-3 mb-0">Follow the evidence that shaped [Winner F]</h2>
+    </div>
+    <div class="min-w-0 max-w-200">
+      <p class="body-sm text-grey-80">[Winner F], a Swedish AI sustainability advisor, made six calls during its grant. Make each one yourself and see what [Winner F] did.</p>
+    </div>
+  </div>
+
+  <div class="mt-10 border-t-2 border-plum pt-5">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="min-w-0 flex-1">
+        <span class="text-sm text-plum-light" x-text="stage === 'end' ? 'All six calls made' : 'Call ' + (index + 1) + ' of ' + steps.length"></span>
+        <span class="mt-2 grid max-w-113.5 grid-cols-6 gap-1" aria-hidden="true">
+          <template x-for="(s, i) in steps" :key="i">
+            <span class="block h-1.5 motion-safe:transition-colors motion-safe:duration-300" :class="stage === 'end' || i < index || (i === index && picked) ? 'bg-plum' : (i === index ? 'bg-tangerine' : 'bg-pebble')"></span>
+          </template>
+        </span>
+      </div>
+      <div class="flex items-baseline gap-2" aria-live="polite" x-show="stage === 'end' || index > 0 || picked" x-transition.opacity>
+        <span class="font-serif font-semibold text-3.5xl text-plum" x-text="stage === 'end' ? steps.reduce((n, s) => n + s.dropped.length, 0) : setAside"></span>
+        <span class="text-sm text-plum-light" x-text="stage === 'end' ? 'options set aside' : 'options set aside so far'">options set aside so far</span>
+      </div>
+    </div>
+    <template x-if="stage === 'play'">
+      <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-10">
+        <div class="min-w-0">
+          <span class="accent-sm block text-plum-light" x-text="step.date + ' · ' + step.lane"></span>
+          <h3 class="h4 mt-2 mb-3 outline-none" tabindex="-1" x-ref="heading" x-text="step.question"></h3>
+          <p class="body-sm text-grey-80" x-text="step.context"></p>
+
+          <ul class="list-none pl-0 mb-0 mt-6 grid gap-2" role="list">
+            <template x-for="(o, i) in step.options" :key="index + '-' + i">
+              <li>
+                <button type="button" class="flex w-full min-h-11 items-center justify-between gap-4 border-l-4 p-4 text-left motion-safe:transition-all motion-safe:duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vivid-red" :class="{
+                    'bg-white-off-white border-pebble hover:border-plum hover:bg-chalk': optionState(i) === 'open',
+                    'bg-plum text-white border-vivid-red': optionState(i) === 'taken',
+                    'bg-chalk border-tangerine': optionState(i) === 'tested',
+                    'bg-chalk text-plum-light border-pebble': optionState(i) === 'dropped',
+                    'ring-2 ring-plum-midnight ring-offset-2': picked && viewing === i,
+                  }" :aria-pressed="(picked && viewing === i).toString()" @click="choose(i)">
+                  <span class="min-w-0">
+                    <span class="block font-semibold text-base" :class="optionState(i) === 'dropped' ? 'line-through' : ''" x-text="o.label"></span>
+                    <span class="mt-1 block text-sm" x-show="picked" :class="optionState(i) === 'taken' ? 'text-white/70' : 'text-plum-light'" x-text="verdict(o.result)"></span>
+                  </span>
+                  <span class="flex shrink-0 items-center gap-2">
+                    <span class="bg-tangerine px-2 py-0.5 text-xs font-semibold text-plum-midnight" x-show="picks[index] === i">Your call</span>
+                    <svg x-show="optionState(i) === 'taken'" viewBox="0 0 16 16" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8.5l4 4 8-9"/></svg>
+                    <svg x-show="optionState(i) === 'tested'" viewBox="0 0 16 16" class="w-5 h-5 text-plum" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                    <svg x-show="optionState(i) === 'dropped'" viewBox="0 0 16 16" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+                  </span>
+                </button>
+              </li>
+            </template>
+          </ul>
+        </div>
+        <div class="min-w-0 scroll-mt-30" x-ref="outcome" aria-live="polite">
+          <div class="bg-chalk p-6" x-show="!picked">
+            <span class="block text-base text-plum-light">Make a call to see what [Winner F] did.</span>
+          </div>
+          <div x-show="picked">
+            <template x-if="option">
+              <div>
+                <div class="px-5 py-3" :class="option.result === 'taken' ? 'bg-plum text-white' : (option.result === 'tested' ? 'bg-tangerine text-plum-midnight' : 'bg-plum-midnight text-white')">
+                  <span class="accent-sm block" x-text="verdict(option.result)"></span>
+                </div>
+                <div class="border border-t-0 border-pebble p-5">
+                  <span class="block font-semibold text-base" x-text="option.label"></span>
+                  <p class="body-sm mt-2 text-grey-80" x-text="option.text"></p>
+                  <span class="mt-3 block text-sm text-plum-light">Select the other options to see what happened to them.</span>
+                </div>
+              </div>
+            </template>
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+              <div class="min-w-0">
+                <span class="accent-sm block text-plum-light">What came through</span>
+                <ul class="list-none pl-0 mb-0 mt-2 grid gap-1">
+                  <template x-for="k in step.kept" :key="k">
+                    <li class="flex items-start gap-2"><span class="mt-1.5 block w-2.5 h-2.5 shrink-0 bg-plum" aria-hidden="true"></span><span class="text-sm" x-text="k"></span></li>
+                  </template>
+                </ul>
+              </div>
+              <div class="min-w-0">
+                <span class="accent-sm block text-plum-light">What was set aside</span>
+                <ul class="list-none pl-0 mb-0 mt-2 grid gap-1">
+                  <template x-for="d in step.dropped" :key="d">
+                    <li class="flex items-start gap-2 text-plum-light"><span class="mt-1.5 block w-2.5 h-2.5 shrink-0 border border-plum-light" aria-hidden="true"></span><span class="text-sm line-through" x-text="d"></span></li>
+                  </template>
+                </ul>
+              </div>
+            </div>
+            <div class="mt-6">
+              <!-- button: plum-sm -->
+              <button type="button" class="inline-flex items-center justify-center py-1.5 px-3.75 font-normal transition-all duration-300 border-l-4 no-underline text-base bg-plum text-white border-vivid-red hover:bg-vivid-red focus:bg-vivid-red min-h-11 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vivid-red" @click="next()" x-text="index < steps.length - 1 ? 'Next call' : 'See where [Winner F] landed'"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+    <template x-if="stage === 'end'">
+      <div class="mt-6 grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-10">
+        <div class="min-w-0">
+          <h3 class="h4 mt-0 mb-3 outline-none" tabindex="-1" x-ref="heading">Where [Winner F] landed</h3>
+          <span class="block font-serif font-semibold text-4.5xl lg:text-6.25xl text-plum" x-text="score + ' of ' + steps.length"></span>
+          <span class="block text-base text-plum-light">calls made the way the evidence pointed</span>
+          <p class="body-sm mt-4 text-grey-80" x-text="message"></p>
+          <p class="body-sm text-grey-80">[Winner F]'s original proposal bet on mandatory reporting, a general-purpose AI model and public or financial buyers. None of those made it to the end of the grant.</p>
+          <div class="mt-6">
+            <!-- button: default-dark -->
+            <button type="button" class="inline-flex items-center justify-center py-1.5 px-3.75 font-normal transition-all duration-300 border-l-4 no-underline text-base md:text-sm 2xl:text-xl bg-white text-plum-midnight hover:text-white focus:text-white border-vivid-red hover:bg-vivid-red focus:bg-vivid-red min-h-11 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vivid-red" @click="start()">Make the calls again</button>
+          </div>
+        </div>
+        <ul class="list-none pl-0 mb-0 grid gap-2 sm:grid-cols-2">
+          <template x-for="l in landing" :key="l.label">
+            <li class="min-w-0 bg-plum p-5 text-white">
+              <span class="accent-sm block text-white/70" x-text="l.label"></span>
+              <span class="mt-2 block text-base" x-text="l.text"></span>
+            </li>
+          </template>
+        </ul>
+      </div>
+    </template>
+    <div class="mt-10 border-t border-pebble pt-5" x-show="stage === 'end' || index > 0 || picked" x-transition.opacity>
+      <span class="accent-sm block text-plum-light">[Winner F]'s path</span>
+      <ol class="list-none pl-0 mb-0 mt-3 flex flex-wrap items-stretch gap-2">
+        <template x-for="(s, i) in steps" :key="i">
+          <li class="flex items-center gap-2" x-show="stage === 'end' || i < index || (i === index && picked)">
+            <span class="block border-l-4 border-plum bg-white-off-white px-3 py-2">
+              <span class="block text-xs text-plum-light" x-text="s.date"></span>
+              <span class="block text-sm font-semibold" x-text="s.trail"></span>
+            </span>
+            <svg x-show="i < steps.length - 1 && (stage === 'end' || i < index)" viewBox="0 0 16 12" class="w-4 h-3 shrink-0" fill="none" stroke="#FF5533" stroke-width="1.75" aria-hidden="true"><path d="M1 6h13M9 1l5 5-5 5"/></svg>
+          </li>
+        </template>
+      </ol>
+    </div>
+  </div>
+
+</section>
+
+</main>
+<script>
+
+// result: taken = the route [Winner F] took; tested = tried, then dropped; dropped = ruled out
+const ADVENTURE_STEPS = [
+  {
+    date: 'Q4 2024',
+    lane: 'Market',
+    question: 'Where should [Winner F] test first?',
+    context: '[Winner F] has four candidate sectors and four candidate countries, but budget to test only a few. A team workshop in January 2025 settles it.',
+    trail: 'Tourism in France and Sweden',
+    options: [
+      {label: 'Tourism in France and Sweden', result: 'taken', text: 'France has the largest tourism market of the four countries and is the home country of one team member. Sweden is [Winner F]’s home market. Interviews later surfaced seasonality and trusted local anchors across rural and urban tourism.'},
+      {label: 'Tourism in Germany and Italy', result: 'dropped', text: 'Both stayed on the long list until the January 2025 workshop, which chose France and Sweden instead.'},
+      {label: 'Construction', result: 'tested', text: 'Construction stayed in scope at first, with no testing budget behind it. All user testing in May 2025 ran in tourism, and construction was paused for the rest of the grant.'},
+    ],
+    kept: ['Tourism in France and Sweden'],
+    dropped: ['Germany and Italy', 'Construction'],
+  },
+  {
+    date: 'January 2025',
+    lane: 'Value proposition',
+    question: 'The EU has simplified reporting rules for smaller firms. [Winner F]’s pitch rests on them. What now?',
+    context: 'The proposal sold [Winner F] as the answer to mandatory sustainability reporting under the EU’s Corporate Sustainability Reporting Directive (CSRD). The rule change removes much of that pressure.',
+    trail: 'Five use cases under test',
+    options: [
+      {label: 'Keep mandatory reporting as the main driver', result: 'dropped', text: 'Expert interviews in October 2024 had already found that most small businesses are exempt. The January 2025 simplification removed the driver.'},
+      {label: 'Test a wider set of use cases with micro-businesses', result: 'taken', text: '[Winner F] added new green business offerings and climate risk preparation to its use cases, taking the total to five, and put all five in front of micro-businesses.'},
+      {label: 'Pitch [Winner F] as an AI sustainability team member', result: 'tested', text: '[Winner F] tried this framing in the same period. Later testing showed a stronger reason to buy, and the framing was dropped.'},
+    ],
+    kept: ['Five use cases under test'],
+    dropped: ['Mandatory reporting as the main driver'],
+  },
+  {
+    date: 'February to Q2 2025',
+    lane: 'Product',
+    question: 'How should the AI answer sustainability questions?',
+    context: '[Winner F] started with an AI assistant built on a general-purpose model. Sustainability advice has to be accurate, and errors are costly for a small business.',
+    trail: 'Answers grounded in a curated knowledge base',
+    options: [
+      {label: 'Use a general-purpose AI model as it is', result: 'dropped', text: 'This was the starting concept. It gave way once grounded answers proved more reliable.'},
+      {label: 'Ground answers in a curated knowledge base', result: 'taken', text: 'Tests in February 2025 showed that grounding answers in retrieved sources reduced errors, although tone still varied with how a question was phrased. A curated knowledge base, with templates that make answers transparent, proved enough for the product.'},
+    ],
+    kept: ['Curated knowledge base', 'Modular focus areas: energy, waste, water', 'Simple-first design with optional depth'],
+    dropped: ['A general-purpose model on its own'],
+  },
+  {
+    date: 'Q1 to Q2 2025',
+    lane: 'Value proposition',
+    question: 'Micro-businesses ranked the five use cases. Which came first?',
+    context: '[Winner F] interviewed micro-businesses in tourism and asked them to rank the five use cases by how much they mattered.',
+    trail: 'Saving time on reporting ranked first',
+    options: [
+      {label: 'Saving time on reporting', result: 'taken', text: 'Ranked first. Micro-businesses said they would pay for a tool that saved them time on reporting.'},
+      {label: 'Improving their climate footprint', result: 'tested', text: 'Ranked second. It stayed in the product as a supporting use case.'},
+      {label: 'Attracting green funding', result: 'tested', text: 'Ranked third. It stayed in the product as a supporting use case.'},
+      {label: 'Finding new green business offerings', result: 'dropped', text: 'Ranked fourth. Kept as a secondary feature, outside the core product.'},
+      {label: 'Preparing for climate risks', result: 'dropped', text: 'Ranked fifth overall, with a split: a weak motivator in Sweden and a strong one in France. Kept as a secondary feature.'},
+    ],
+    kept: ['Saving time on reporting', 'Improving climate footprint', 'Attracting green funding'],
+    dropped: ['New green business offerings', 'Preparing for climate risks'],
+  },
+  {
+    date: 'Q2 2025',
+    lane: 'Value proposition',
+    question: 'How should [Winner F] describe itself to micro-businesses?',
+    context: 'Two framings are on the table. One came from the original concept. The other came from the ranking.',
+    trail: 'Time savings as the lead message',
+    options: [
+      {label: 'A virtual member of the sustainability team', result: 'dropped', text: 'Time savings proved a stronger reason to buy, so this framing was dropped.'},
+      {label: 'A tool that saves time on reporting', result: 'taken', text: '[Winner F] made time savings its lead message. The value proposition became explicit: time saved and risk reduced.'},
+    ],
+    kept: ['Time savings as the lead message'],
+    dropped: ['The AI team member framing'],
+  },
+  {
+    date: 'Q3 2025 to Q2 2026',
+    lane: 'Market',
+    question: 'Who pays for [Winner F]?',
+    context: 'Micro-businesses value the tool but have little budget for sustainability advice. [Winner F] needs a buyer or a partner that funds access.',
+    trail: 'Certification bodies',
+    options: [
+      {label: 'Micro-businesses, directly', result: 'dropped', text: 'Micro-businesses showed little willingness to pay directly. A model funded by partners or intermediaries became necessary.'},
+      {label: 'Swedish regional authorities', result: 'dropped', text: 'No traction after rounds of outreach.'},
+      {label: 'Green loan providers', result: 'dropped', text: 'No traction after rounds of outreach.'},
+      {label: 'EU grant programs', result: 'dropped', text: '[Winner F] applied to several EU grants in late 2025 and reached the finals, but did not receive funding.'},
+      {label: 'Certification bodies', result: 'taken', text: 'The signal came from micro-business interviews in May 2025 and was confirmed in partner interviews in August 2025. A Swedish certification partner signed a pilot after the grant.'},
+    ],
+    kept: ['Certification bodies'],
+    dropped: ['Direct payment by micro-businesses', 'Regional authorities', 'Green loan providers', 'EU grants'],
+  },
+];
+
+const ADVENTURE_LANDING = [
+  {label: 'Buyer', text: 'Certification bodies, starting with a Swedish certification partner'},
+  {label: 'Lead use case', text: 'A certification assistant: readiness scans, document preparation and simple checklists'},
+  {label: 'Message', text: 'Time saved on reporting and certification, and risk reduced'},
+  {label: 'Product at grant close', text: 'A functional prototype with a curated knowledge base, onboarding assessment, document upload and modular focus areas'},
+];
+
+const striveAdventure = () => ({
+  steps: ADVENTURE_STEPS,
+  landing: ADVENTURE_LANDING,
+  stage: 'play', // play | end (the first call shows straight away)
+  index: 0,
+  picks: [], // first pick per step, by option index
+  viewing: null, // option shown in the outcome panel
+
+  get step() {
+    return this.steps[this.index];
+  },
+
+  get picked() {
+    return this.picks[this.index] !== undefined;
+  },
+
+  get option() {
+    return this.viewing === null ? null : this.step.options[this.viewing];
+  },
+
+  get message() {
+    if (this.score === this.steps.length) return 'You read the evidence the way [Winner F] did at every turn.';
+    if (this.score >= 4) return 'Close. A few calls went the way the original plan pointed, before the evidence came in.';
+    return 'The evidence pointed somewhere else. It surprised [Winner F] too.';
+  },
+
+  get score() {
+    return this.picks.filter((p, i) => this.steps[i].options[p].result === 'taken').length;
+  },
+
+  get setAside() {
+    return this.steps.slice(0, this.picked ? this.index + 1 : this.index).reduce((sum, s) => sum + s.dropped.length, 0);
+  },
+
+  verdict(result) {
+    return {
+      taken: '[Winner F] went this way',
+      tested: '[Winner F] tried this, then moved on',
+      dropped: '[Winner F] ruled this out',
+    }[result];
+  },
+
+  start() {
+    this.stage = 'play';
+    this.index = 0;
+    this.picks = [];
+    this.viewing = null;
+    this.focusTop();
+  },
+
+  choose(i) {
+    if (!this.picked) this.picks[this.index] = i;
+    this.viewing = i;
+    this.$nextTick(() => {
+      const panel = this.$refs.outcome;
+      if (panel && panel.getBoundingClientRect().top > window.innerHeight * 0.75) {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        panel.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'nearest'});
+      }
+    });
+  },
+
+  next() {
+    if (this.index < this.steps.length - 1) {
+      this.index += 1;
+      this.viewing = null;
+    } else {
+      this.stage = 'end';
+    }
+    this.focusTop();
+  },
+
+  optionState(i) {
+    if (!this.picked) return 'open';
+    return this.step.options[i].result;
+  },
+
+  // Move focus to the new screen's heading without jumping the page
+  focusTop() {
+    this.$nextTick(() => {
+      const heading = this.$refs.heading;
+      if (heading) heading.focus({preventScroll: true});
+      const top = this.$el.getBoundingClientRect().top;
+      if (top < 0) {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.$el.scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'start'});
+      }
+    });
+  },
+});
+
+document.addEventListener('alpine:init', () => {
+  Alpine.data('striveAdventure', striveAdventure);
+});
+</script>
+</body>
+</html>

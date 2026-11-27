@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.0"></script>
+<script>
+const rem = (px) => `${px / 16}rem`;
+tailwind.config = {
+  theme: {
+    colors: {
+      white: {DEFAULT: '#FFFFFF', 'off-white': '#F7F7F7'}, black: '#000000', chalk: '#F0EFEE', clover: '#287F66', pebble: '#E8E6E9',
+      plum: {DEFAULT: '#331A38', light: '#604D64', hazy: '#4A334E', midnight: '#1E1125'},
+      'vivid-red': '#FF321D', tangerine: '#FF5533', blush: '#FFD1CD',
+      grey: {DEFAULT: '#DDDBD9', 3: '#F7F7F7', 50: '#7F7F7F', 60: '#858585', 80: '#393939'},
+      transparent: 'transparent', current: 'currentColor', inherit: 'inherit',
+    },
+    container: {center: true, padding: {DEFAULT: rem(24), lg: rem(51)}},
+    fontFamily: {sans: 'Public Sans, sans-serif', serif: 'Crimson Text, serif', inherit: 'inherit'},
+    extend: {
+      screens: {'2xl': '1650px', '3xl': '1920px'},
+      zIndex: {1: '1'},
+      aspectRatio: {standard: '4/3', landscape: '1063/672', card: '96/55', portrait: '362/479', 'pub-feature-card': '3/4'},
+      fontSize: {
+        '1xl': [rem(20), rem(22.3)], '1.5xl': [rem(23), rem(25.3)], '2xl': [rem(24), rem(27)], '2.5xl': [rem(27), rem(29.7)],
+        3.5: [rem(12), rem(15)], 3.75: [rem(15), rem(17)], '3.5xl': [rem(32), rem(36)], '4.5xl': [rem(40), rem(44)],
+        '4.75xl': [rem(44), rem(48)], '5.5xl': [rem(54), rem(60)], '6.25xl': [rem(64), rem(70)],
+      },
+      lineHeight: {5.5: rem(22)},
+      maxWidth: {57.5: rem(230), 78: rem(312), 90.5: rem(362), 100: rem(400), 113.5: rem(454), 200: rem(800), 225: rem(900), 249: rem(996), 261: rem(1044), 305: rem(1220)},
+      spacing: {1.25: rem(5), 1.75: rem(7), 2.25: rem(9), 3.5: rem(14), 3.75: rem(15), 4.25: rem(17), 4.5: rem(18), 4.75: rem(19), 5.25: rem(21), 5.5: rem(22), 7.5: rem(30), 8.5: rem(34), 11.5: rem(46), 13.5: rem(54), 15: rem(60), 18: rem(72), 22.25: rem(89), 30: rem(120), 35: rem(140), 37.5: rem(150), 42.5: rem(170), 75: rem(300), 120: rem(480), 140: rem(560)},
+      borderWidth: {5: '5px', 6: '6px', 7: '7px', 9: '9px'},
+      textDecorationThickness: {3: '3px'},
+      textUnderlineOffset: {5: '5px'},
+      keyframes: {'scroll-hint': {'0%, 100%': {transform: 'translateY(0)'}, '50%': {transform: 'translateY(6px)'}}},
+      animation: {'scroll-hint': 'scroll-hint 2s ease-in-out infinite'},
+    },
+  },
+};
+</script>
+<style type="text/tailwindcss">
+@layer base {
+  body { @apply font-sans text-xl antialiased text-plum-midnight; }
+  .body-lg { @apply text-2xl; } .body-md { @apply text-xl; } .body-sm { @apply text-base leading-6; }
+  .p, p { @apply mb-6 last:mb-0; }
+  .h2, h2 { @apply text-4.5xl lg:text-4.75xl 2xl:text-6xl font-serif; }
+  .h3, h3 { @apply font-serif text-3.5xl lg:text-4xl 2xl:text-5xl; }
+  .h4, h4 { @apply font-serif text-2xl lg:text-1.5xl 2xl:text-3.5xl; }
+  .h5, h5 { @apply font-serif text-xl lg:text-2xl; }
+  .h6, h6 { @apply font-serif text-base font-light lg:text-xl; }
+  .accent-lg { @apply text-lg leading-5.5 uppercase font-semibold tracking-wide 2xl:text-xl; }
+  .accent-sm { @apply text-3.5 uppercase font-semibold tracking-wide 2xl:text-3.75; }
+  table.caribou-table { @apply block w-full max-w-full overflow-x-auto my-8 text-sm border border-pebble rounded-lg; border-collapse: separate; border-spacing: 0; }
+  table.caribou-table thead { @apply bg-chalk; }
+  table.caribou-table th { @apply px-4 py-3 text-left text-sm font-semibold whitespace-nowrap text-plum-midnight border-b border-grey; }
+  table.caribou-table td { @apply px-4 py-3 text-sm whitespace-nowrap text-plum-light border-b border-pebble; }
+  table.caribou-table tbody tr:last-child td { @apply border-b-0; }
+}
+</style>
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/focus@3.13.2/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.13.2/dist/cdn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.2/dist/cdn.min.js"></script>
+</head>
+<body>
+<main class="container py-12">
+<section class="strive-adaptations bg-white text-plum-midnight py-12 md:py-15 2xl:py-18" x-data="striveAdaptations" x-id="['adapt-story']">
+  <div class="grid gap-6 lg:grid-cols-2 lg:gap-12 lg:items-end">
+    <div class="min-w-0">
+      <span class="accent-sm block text-plum-light">What changed during the grant</span>
+      <h2 class="mt-3 mb-0">Every innovator in the full grant cycle adapted its solution</h2>
+    </div>
+    <div class="min-w-0 max-w-200">
+      <p class="body-sm text-grey-80">Flexible grant terms let innovators act on what micro-businesses, partners and markets told them. The nine that completed the full grant term made 12 changes between them. Six changed one thing. [Winner E], [Winner H] and [Winner I] changed two.</p>
+    </div>
+  </div>
+  <div class="mt-10 grid grid-cols-2 gap-2 border-b-2 border-plum pb-3 lg:grid-cols-[minmax(0,1fr)_repeat(4,9.5rem)_2.75rem] lg:gap-0 lg:items-stretch" role="group" aria-label="Sort innovators by type of change">
+    <span class="accent-sm hidden pb-2 text-plum-light lg:block lg:self-end">Innovator and what shifted</span>
+    <template x-for="d in dimensions" :key="d.key">
+      <button type="button" class="flex min-h-11 flex-col items-start gap-1 border-t-4 p-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vivid-red lg:items-center lg:border-t-0 lg:border-b-4 lg:px-2 lg:py-2 lg:text-center" :class="sortKey === d.key ? 'bg-chalk' : 'border-transparent bg-white-off-white hover:bg-chalk lg:bg-transparent'" :style="sortKey === d.key ? 'border-color:' + d.color : ''" :aria-pressed="(sortKey === d.key).toString()" @click="sortBy(d.key)">
+        <span class="flex items-center gap-2 text-sm font-semibold">
+          <span class="block w-3 h-3 shrink-0" :style="'background:' + d.color" aria-hidden="true"></span>
+          <span x-text="d.label"></span>
+        </span>
+        <span class="text-xs text-plum-light" x-text="d.hint"></span>
+        <span class="text-xs font-semibold text-plum-hazy" x-text="count(d.key) + ' of ' + innovators.length"></span>
+      </button>
+    </template>
+    <span class="hidden lg:block"></span>
+  </div>
+  <p class="body-sm mt-3 text-plum-hazy" aria-live="polite" x-text="activeDimension ? count(activeDimension.key) + ' of ' + innovators.length + ' innovators changed ' + activeDimension.hint.toLowerCase() + '. Select it again to reset.' : 'Select a type of change to sort the list. Select an innovator to read its full story.'">Select a type of change to sort the list. Select an innovator to read its full story.</p>
+  <ul class="list-none pl-0 mb-0 mt-2" x-ref="rows">
+    <template x-for="item in rows" :key="item.name">
+      <li class="border-b border-pebble motion-safe:transition-opacity motion-safe:duration-300" :data-row="item.name" :class="dimmed(item) ? 'opacity-40' : ''">
+        <button type="button" class="grid w-full min-h-11 grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 py-4 text-left transition-colors hover:bg-white-off-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vivid-red lg:grid-cols-[minmax(0,1fr)_repeat(4,9.5rem)_2.75rem] lg:gap-x-0" @click="toggle(item.name)" :aria-expanded="(open === item.name).toString()" :aria-controls="$id('adapt-story', item.name)">
+          <span class="min-w-0 lg:pr-6">
+            <span class="flex flex-wrap items-baseline gap-x-2">
+              <span class="font-semibold text-base" x-text="item.name"></span>
+              <span class="text-sm text-plum-light" x-text="item.area + ' · ' + item.country"></span>
+            </span>
+            <span class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+              <span class="text-plum-light" x-text="item.from"></span>
+              <span class="flex items-baseline gap-2">
+                <svg viewBox="0 0 16 12" class="w-4 h-3 shrink-0" fill="none" stroke="#FF5533" stroke-width="1.75" aria-hidden="true"><path d="M1 6h13M9 1l5 5-5 5"/></svg>
+                <span class="font-semibold" x-text="item.to"></span>
+              </span>
+            </span>
+          </span>
+          <span class="flex gap-1 lg:hidden" aria-hidden="true">
+            <template x-for="d in dimensions" :key="d.key">
+              <span class="block w-3.5 h-3.5" :class="item.dims.includes(d.key) ? '' : 'bg-pebble'" :style="item.dims.includes(d.key) ? 'background:' + d.color : ''"></span>
+            </template>
+          </span>
+          <template x-for="d in dimensions" :key="d.key">
+            <span class="hidden justify-center lg:flex" aria-hidden="true">
+              <span class="block w-5 h-5 motion-safe:transition-transform motion-safe:duration-300" :class="item.dims.includes(d.key) ? (sortKey === d.key ? 'scale-125' : '') : 'border-2 border-pebble'" :style="item.dims.includes(d.key) ? 'background:' + d.color : ''"></span>
+            </span>
+          </template>
+          <span class="flex justify-end" aria-hidden="true">
+            <span class="flex h-7 w-7 items-center justify-center border border-plum text-plum">
+              <svg viewBox="0 0 12 12" class="w-3 h-3"><path d="M1 6h10" stroke="currentColor" stroke-width="1.5"/><path d="M6 1v10" stroke="currentColor" stroke-width="1.5" x-show="open !== item.name"/></svg>
+            </span>
+          </span>
+          <span class="sr-only" x-text="'Types of change: ' + item.dims.map((k) => dim(k).label).join(', ')"></span>
+        </button>
+        <div x-show="open === item.name" x-collapse :id="$id('adapt-story', item.name)">
+          <div class="grid gap-2 pb-6 lg:grid-cols-3">
+            <template x-for="(text, s) in item.steps" :key="s">
+              <div class="min-w-0 p-5 lg:p-6" :class="s === 0 ? 'bg-chalk text-plum-midnight' : (s === 1 ? 'bg-tangerine text-plum-midnight' : 'bg-plum text-white')">
+                <span class="accent-sm block" :class="s === 2 ? 'text-white/70' : 'text-plum-midnight/70'" x-text="steps[s]"></span>
+                <p class="body-sm mt-2" x-text="text"></p>
+              </div>
+            </template>
+          </div>
+          <template x-if="item.link">
+            <div class="pb-6">
+              <a class="underline decoration-tangerine decoration-2 2xl:decoration-3 underline-offset-4 2xl:underline-offset-5 transition-all duration-200 hover:bg-blush text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-vivid-red" :href="item.link.href" x-text="item.link.label"></a>
+            </div>
+          </template>
+        </div>
+      </li>
+    </template>
+  </ul>
+
+  <small class="mt-8 block max-w-200 text-sm text-plum-light">Types of change come from Caribou's end of program evaluation, based on each innovator's proposal, impact evaluation, final report and exit interview. The two Romanian innovators joined later under a separate venture support instrument and are not included here.</small>
+</section>
+
+</main>
+<script>
+
+// The four types of change in the value proposition. Colors are data-viz values.
+const ADAPT_DIMENSIONS = [
+  {key: 'framing', label: 'Framing', hint: 'The reason micro-businesses adopt', color: '#FF5533'},
+  {key: 'scope', label: 'Scope', hint: 'What the product covers', color: '#287F66'},
+  {key: 'identity', label: 'Product identity', hint: 'The name and face of the offer', color: '#FFA31D'},
+  {key: 'distribution', label: 'Distribution', hint: 'How the solution reaches micro-businesses', color: '#9278DD'},
+];
+
+const ADAPT_STEPS = ['Proposal entering Strive EU', 'What changed', 'By the end of the program'];
+
+// The nine Innovators that completed the full grant term.
+// steps: [proposal, change, end of program]
+const ADAPT_INNOVATORS = [
+  {
+    name: '[Winner A]',
+    from: 'Direct and search sales',
+    to: 'IT service firms and federations',
+    area: 'Cybersecurity',
+    country: 'Netherlands',
+    dims: ['distribution'],
+    summary: 'Direct and search acquisition moved to an IT service firm channel',
+    steps: [
+      'An automated cybersecurity monitor sold to small businesses by direct subscription, alongside a training program with Belgium’s largest small business association.',
+      '[Winner A] moved acquisition to IT service firms. Micro-businesses now work with the IT advisor they already have instead of buying, configuring and maintaining tools themselves. Training content became short videos and simple tests.',
+      'Delivered through 60+ IT service firms and business federations. 255 micro-businesses protected, and 74% of those offered the product adopted it. More than 4,000 vulnerabilities resolved.',
+    ],
+  },
+  {
+    name: '[Winner B]',
+    from: 'A security scanning pitch',
+    to: 'Time saved for micro-businesses and their IT firms',
+    area: 'Cybersecurity',
+    country: 'Czechia',
+    dims: ['framing'],
+    summary: 'The pitch shifted toward time savings for micro-businesses and their IT service firms',
+    steps: [
+      'A freemium platform that scans small businesses’ devices for vulnerabilities, distributed through IT service firms.',
+      'Half of the small businesses reached had not yet decided to invest in cybersecurity at all. [Winner B] shifted its pitch toward the time micro-businesses and their IT service firms save.',
+      '80% of users now automate security updates, up from 20%. 44 paid adoptions. IT service firms cut the time to onboard a new client from 3 to 5 days to under an hour.',
+    ],
+  },
+  {
+    name: '[Winner C]',
+    from: 'An unnamed tool for experts',
+    to: 'A named product, with an AI translator for owners',
+    area: 'Cybersecurity',
+    country: 'Belgium',
+    dims: ['identity'],
+    summary: 'An unnamed expert tool became the platform, with an AI translator tested with micro-businesses',
+    steps: [
+      'An automated scanning tool built for security experts, with reports written in technical language.',
+      'Field tests with micro-businesses showed that owners needed plain answers. The tool became a named platform with an AI assistant that turns technical findings into plain-English actions.',
+      'Security tests on 50 micro-businesses found an exploitable weakness in every one. 88% of the users interviewed adopted new security habits. A European cybersecurity firm acquired [Winner C] and will deploy the tool with its own customers.',
+    ],
+  },
+  {
+    name: '[Winner D]',
+    from: 'An AI content hub',
+    to: 'An assessment that recommends AI tools',
+    area: 'AI',
+    country: 'Denmark',
+    dims: ['framing'],
+    summary: 'A content hub became an assessment-first recommender, tested with micro-businesses',
+    steps: [
+      'A content hub pointing small businesses to AI tools and resources.',
+      '[Winner D] replaced generic AI advice with a short assessment that produces a shortlist of AI tools suited to each business. The team tested the format with micro-businesses.',
+      '280+ micro-businesses completed the assessment, and 85% rated it easy to use. 40% of those assessed plan to adopt a recommended tool. Local partners carry [Winner D] in six EU markets.',
+    ],
+  },
+  {
+    name: '[Winner E]',
+    from: 'Revenue-based financing',
+    to: 'An AI assistant, with one-click funding',
+    area: 'AI',
+    country: 'Luxembourg',
+    dims: ['scope', 'identity'],
+    summary: 'Capital and analytics became the [Winner E] assistant, with one-click funding added',
+    steps: [
+      'AI-driven, revenue-based financing for e-commerce micro-businesses, with a separate analytics layer.',
+      'User research and the rapid advance of large language models led the team to a full pivot. The new product is a conversational agent that brings a business’s data and the financing layer into one interface.',
+      'Beta launched in late 2025 and the paid version went live in February 2026. New paying clients signed every week across Australia, Europe and the US. Lending stays as a backend feature, with a US capital partnership entering rollout in May 2026.',
+    ],
+  },
+  {
+    name: '[Winner F]',
+    from: 'Mandatory reporting as the reason to buy',
+    to: 'Time savings as the lead reason',
+    link: {href: '#winner-adventure', label: 'Make [Winner F]\u2019s calls yourself'},
+    area: 'Sustainability',
+    country: 'Sweden',
+    dims: ['framing'],
+    summary: 'Mandatory reporting gave way to motivators micro-businesses ranked higher, led by time savings',
+    steps: [
+      'Five sustainability use cases under test, including readiness for mandatory EU sustainability reporting. Sweden and France as testing markets.',
+      'Micro-businesses ranked the five use cases. Time savings on reporting came first, climate footprint second and green funding third. The mandatory reporting pitch at the heart of the proposal ranked below these voluntary motivators.',
+      'Positioning now leads with time savings. A functional prototype at grant close, and a pilot signed with a Swedish certification partner after the grant.',
+    ],
+  },
+  {
+    name: '[Winner G]',
+    from: 'Direct sales to banks',
+    to: 'Data providers serving banks',
+    area: 'Sustainability',
+    country: 'Germany',
+    dims: ['distribution'],
+    summary: 'Direct bank sales moved to indirect reach through climate data infrastructure',
+    steps: [
+      'Climate data on the small business loans that banks hold, sold directly to banks.',
+      'Bank pilots stalled on procurement, certification and IT requirements. The savings banks pointed [Winner G] to their own data provider, and [Winner G] moved to selling through data infrastructure.',
+      'Four banks ran pilots during the grant. Two paid projects followed it, and a contract reached signature with a data provider serving half of Germany’s savings banks.',
+    ],
+  },
+  {
+    name: '[Winner H]',
+    from: 'A direct app',
+    to: 'A connector embedded by partners',
+    area: 'Embedded finance',
+    country: 'Netherlands',
+    dims: ['scope', 'distribution'],
+    summary: 'A direct app became a connector embedded by partners, with a separate app for accounting firms',
+    steps: [
+      'An app that links small businesses’ bank, payment and bookkeeping accounts, sold directly to them.',
+      '[Winner H] rebuilt the connector so banks, payment providers and accounting firms can embed it in their own tools, including a version that needs no development work from the partner. Accounting firms became a second channel.',
+      'Seven partners live, with Mastercard among those signed during the grant. Accounting firm partners grew from one to four, each serving 10,000 to 20,000 small businesses. Users save 1 to 2 hours per account each month.',
+    ],
+  },
+  {
+    name: '[Winner I]',
+    from: 'Sustainability-first pitch and commission',
+    to: 'Commercial-first pitch and subscription',
+    area: 'Sustainability',
+    country: 'Netherlands',
+    dims: ['framing', 'scope'],
+    summary: 'Sustainability-first became commercial-first, and a new product line was added',
+    steps: [
+      'A platform that reroutes fashion returns to the next buyer instead of the warehouse, live with one webshop on two e-commerce platforms.',
+      'Webshops responded more to margin and logistics savings than to sustainability language. They also wanted predictable pricing instead of a commission on savings.',
+      'Commercial-first positioning, with a small consumer discount as the default incentive. A tiered monthly subscription replaced the commission. 44% of pilot consumers chose to forward their return, and six retailers were paying by April 2026.',
+    ],
+  },
+];
+
+
+const striveAdaptations = () => ({
+  dimensions: ADAPT_DIMENSIONS,
+  steps: ADAPT_STEPS,
+  innovators: ADAPT_INNOVATORS,
+  sortKey: null,
+  open: null,
+
+  get rows() {
+    if (!this.sortKey) return this.innovators;
+    const key = this.sortKey;
+    return [...this.innovators.filter((i) => i.dims.includes(key)), ...this.innovators.filter((i) => !i.dims.includes(key))];
+  },
+
+  get totalChanges() {
+    return this.innovators.reduce((sum, i) => sum + i.dims.length, 0);
+  },
+
+  get activeDimension() {
+    return this.dimensions.find((d) => d.key === this.sortKey) || null;
+  },
+
+  count(key) {
+    return this.innovators.filter((i) => i.dims.includes(key)).length;
+  },
+
+  dim(key) {
+    return this.dimensions.find((d) => d.key === key);
+  },
+
+  dimmed(item) {
+    return this.sortKey && !item.dims.includes(this.sortKey);
+  },
+
+  sortBy(key) {
+    const rowsEl = this.$refs.rows;
+    const before = new Map();
+    rowsEl.querySelectorAll('[data-row]').forEach((el) => before.set(el.dataset.row, el.getBoundingClientRect().top));
+    this.sortKey = this.sortKey === key ? null : key;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Animate rows to their new positions
+    this.$nextTick(() => {
+      rowsEl.querySelectorAll('[data-row]').forEach((el) => {
+        const delta = before.get(el.dataset.row) - el.getBoundingClientRect().top;
+        if (!delta) return;
+        el.style.transition = 'none';
+        el.style.transform = `translateY(${delta}px)`;
+        requestAnimationFrame(() => {
+          el.style.transition = 'transform 450ms cubic-bezier(.2,.7,.2,1)';
+          el.style.transform = '';
+        });
+      });
+    });
+  },
+
+  toggle(name) {
+    this.open = this.open === name ? null : name;
+  },
+});
+
+document.addEventListener('alpine:init', () => {
+  Alpine.data('striveAdaptations', striveAdaptations);
+});
+</script>
+</body>
+</html>
