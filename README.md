@@ -9,6 +9,7 @@ An interactive section for the Mastercard Strive EU impact page on caribou.globa
 | `index.html` | The section on its own. Loads Tailwind and Alpine from CDNs. Works on GitHub Pages. |
 | `standalone.html` | The same page with styling and Alpine built in. Works offline. |
 | `components/strive-adaptations/` | The Blade markup, the Alpine module and a `preview.html`. |
+| `strive-adaptations-preview.html` | A copy of the component preview at the site root, for sharing. |
 
 ## How it works
 

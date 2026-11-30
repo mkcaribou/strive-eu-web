@@ -140,7 +140,7 @@ const resolve = (i) => {
   return {
     ...i,
     title: `${i.letter}. ${i.area} startup, ${i.country}`,
-    meta: ADAPT_SHOW_NAMES ? `${i.area} · ${i.country}` : '',
+    meta: ADAPT_SHOW_NAMES ? `${i.area}, ${i.country}` : '',
     to: named.to || i.to,
     steps: i.steps.map((s, n) => (named.steps && named.steps[n]) || s),
   };
